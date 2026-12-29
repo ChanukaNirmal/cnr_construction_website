@@ -1,0 +1,3 @@
+{
+  "restartOn": ["site/**", "css/**", "image/**"]
+}

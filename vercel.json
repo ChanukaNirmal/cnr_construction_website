@@ -1,0 +1,30 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node site/build.mjs dist",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/home.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/supply.php",
+      "destination": "/supply-items/",
+      "permanent": true
+    },
+    {
+      "source": "/supply_items.php",
+      "destination": "/supply-items/",
+      "permanent": true
+    },
+    {
+      "source": "/:page(about|services|works|contact|building|road|bridge|water|electrical|landscape|sports|solar|roofing).php",
+      "destination": "/:page/",
+      "permanent": true
+    }
+  ]
+}

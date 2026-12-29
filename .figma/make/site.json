@@ -1,0 +1,10 @@
+{
+  "description": "Provides a live preview of the repository’s existing app and assets, helping developers verify setup and identify deployment blockers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
