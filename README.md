@@ -33,6 +33,8 @@ Preview locally with any static server, e.g. `npx serve dist`.
 2. In Vercel, **Add New → Project**, keep the repository root as **Root Directory**, and choose **Other** as the framework preset.
 3. `vercel.json` runs `node site/build.mjs dist` and publishes only `dist/`. No environment variables are required.
 
+> **Important — do not use Git LFS for images.** There is intentionally no `.gitattributes` file: all images must be committed as regular Git binaries (~17 MB total). If images show as broken on Vercel, check `https://your-domain/image/logo.jpg`; if it returns a `version https://git-lfs.github.com/spec/v1` text pointer, GitHub is serving LFS pointers instead of image data. Delete `.gitattributes` from the repo, re-commit the real files from `image/`, push, and redeploy. The build script now fails with a clear error if it ever encounters an LFS pointer.
+
 ## Contact form email delivery
 
 The contact form posts directly to FormSubmit, which emails every inquiry to

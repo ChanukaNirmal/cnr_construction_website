@@ -613,11 +613,21 @@ fs.writeFileSync(path.join(OUT, '404.html'), layout({
   body: notFound(),
 }), 'utf8');
 
-/* Copy only referenced images, fail loudly on any missing asset */
+/* Copy only referenced images, fail loudly on missing or Git LFS pointer assets */
 for (const url of usedImages) {
   const name = url.replace(/^\/image\//, '');
   const from = path.join(SOURCE_IMAGES, name);
   if (!fs.existsSync(from)) throw new Error(`Missing image asset: ${from}`);
+  const head = Buffer.alloc(43);
+  const fd = fs.openSync(from, 'r');
+  fs.readSync(fd, head, 0, 43, 0);
+  fs.closeSync(fd);
+  if (head.toString('utf8', 0, 43).startsWith('version https://git-lfs.github.com/spec/v1')) {
+    throw new Error(
+      `Git LFS pointer detected for image/${name}. ` +
+      'Remove .gitattributes LFS rules and commit the real image binaries to Git, then redeploy.'
+    );
+  }
   const dest = path.join(OUT, 'image', name);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.copyFileSync(from, dest);
